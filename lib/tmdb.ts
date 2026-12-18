@@ -5,7 +5,7 @@ import { cacheLife } from "next/cache";
 const BASE_URL = "https://api.themoviedb.org/3";
 
 export async function fetchTMDB<T>(endpoint: string): Promise<T> {
-  ("use cache");
+  "use cache";
   cacheLife("hours"); // With cacheLife("hours"), the server cache becomes eligible for revalidation after one hour.
 
   const response = await fetch(`${BASE_URL}${endpoint}`, {
